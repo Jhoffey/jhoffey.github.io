@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: a scouting-binder page. Masthead, then the four sites as a tab strip, then model cards as a two-column ledger, then research notes. */
+/* Layout: a scouting-binder page. Masthead, then the four sites as a tab strip, then model cards as a two-column ledger, then projects in progress, then research notes. */
 :root {
   --bg: #f3f5f2;
   --surface: #ffffff;
@@ -271,6 +271,26 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
         <dl><dt>Limits</dt><dd>It measures run scoring, not measurement bias in each park's TrackMan unit. That's the calibration study in progress.</dd></dl>
       </article>
 
+    </div>
+  </section>
+
+  <section aria-labelledby="projects-h">
+    <div class="sec-head">
+      <h2 id="projects-h">Projects in progress</h2>
+      <p>Where the work goes next.</p>
+    </div>
+    <div class="cards">
+      <article class="card" id="college-to-pro">
+        <header><h3>College-to-Pro Pitch Translation</h3><span class="tag">project plan</span></header>
+        <p>Predict how a college pitcher's stuff will translate to pro ball, and which parts of it player development can realistically improve.</p>
+        <dl>
+          <dt>Starts from</dt><dd>The <a href="https://d1dashboard.duckdns.org" target="_blank" rel="noopener">D1 Dashboard</a> draft tab already matches every drafted player and undrafted free agent to his college TrackMan data, and the Single-A and Triple-A sites grade those same pitchers with one Pro Stuff+ model. The college and pro data are already lined up.</dd>
+          <dt>1. Clean</dt><dd>Every college park sets up TrackMan a little differently, so adjust for each park by comparing the same pitchers at different parks.</dd>
+          <dt>2. Translate</dt><dd>Using pitchers who made it to affiliated ball, model how each college pitch's velocity, movement, release and approach angle relate to pro results like whiff rate and run value, and which traits hold up against better hitters.</dd>
+          <dt>3. Separate</dt><dd>Arm slot and extension rarely change, but pitch usage, adding a cutter or better spin efficiency can be taught. With Hawk-Eye and KinaTrax data, look at which changes players made after signing and which ones stuck.</dd>
+        </dl>
+        <div class="val">A draft and pro scouting tool that answers two questions: how good is this pitcher's stuff right now, and how good can a development staff make it?</div>
+      </article>
     </div>
   </section>
 
