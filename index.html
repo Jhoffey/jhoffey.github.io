@@ -88,9 +88,9 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
   <header class="mast">
     <div class="eyebrow"><span class="seam"></span>Baseball analytics portfolio</div>
     <h1>Jason Hoffmann</h1>
-    <p>I build pitch-level models and the websites that put them in front of coaches. I took one season of D1 TrackMan data and grew it into public sites covering D1, Single-A, Triple-A, the Arizona Fall League and MLB. Every grade on them is validated out of sample before it ships.</p>
+    <p>I build pitch-level models and the websites that put them in front of coaches. I took one season of D1 TrackMan data and grew it into public sites covering D1, Single-A, Triple-A, the Arizona Fall League and MLB. Each model is tested on data it never saw, and the model cards below show how well it holds up.</p>
     <div class="facts">
-      <span><b>8.8M</b> pitches modeled</span>
+      <span><b>10M+</b> pitches modeled</span>
       <span><b>5</b> sites, D1 to MLB</span>
       <span><b>3</b> college seasons (2023, 2025, 2026)</span>
       <span>R · Python · SQL · XGBoost · Shiny</span>
@@ -106,13 +106,13 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
       <article class="site">
         <div class="eyebrow">Division I</div>
         <div class="lvl">D1 Dashboard</div>
-        <p>Player pages, Stuff+ / Pitching+, MLB Stuff+ (how each pitch would grade in the majors), arsenal grades, swing decisions, projections, power ratings, Pitch Design reports with Whiff+ and a draft &amp; portal tool. It updates daily during the season.</p>
+        <p>Player pages, Stuff+ / Pitching+, MLB Stuff+ (how each pitch would grade in the majors), arsenal grades, swing decisions, projections, power ratings, Pitch Design reports with Whiff+ and a draft &amp; portal tool. It will update nightly once the 2027 season starts.</p>
         <a href="https://d1dashboard.duckdns.org" target="_blank" rel="noopener">d1dashboard.duckdns.org</a>
       </article>
       <article class="site">
         <div class="eyebrow">Major League</div>
         <div class="lvl">MLB</div>
-        <p>2026 Statcast data run through the college pipeline, with models retrained on MLB pitches only.</p>
+        <p>2025 and 2026 Statcast data run through the college pipeline, with models retrained on MLB pitches only.</p>
         <a href="https://mlbdashboard.duckdns.org" target="_blank" rel="noopener">mlbdashboard.duckdns.org</a>
       </article>
       <article class="site">
@@ -147,13 +147,13 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
         <header><h3>Stuff+</h3><span class="tag">pitch quality</span></header>
         <p>Grades a pitch by its physical traits alone: how many runs a pitch with that shape tends to save.</p>
         <dl>
-          <dt>Target</dt><dd>RE24 run value of the pitch (count-based)</dd>
+          <dt>Target</dt><dd>RE24 run value of the pitch (count-based), with balls in play at the league-average in-play value so defense and luck are removed</dd>
           <dt>Inputs</dt><dd>Velo, spin, induced vertical and horizontal break (lefties mirrored), release height and side, extension, and differences from the pitcher's primary fastball</dd>
           <dt>Method</dt><dd>XGBoost per pitcher hand. Each pitch is scored by models that never saw that pitcher (5-fold cross-fit by pitcher). 100 = average pitch of that type, 10 = one SD.</dd>
         </dl>
         <div class="val">
           <span><span class="num">0.96</span> odd/even reliability, D1 (1,330 pitchers)</span>
-          <span><span class="num">0.19</span> correlation with second-half run prevention, D1. MLB: <span class="num">0.28</span></span>
+          <span><span class="num">0.19</span> correlation with second-half run prevention, D1. MLB: <span class="num">0.24</span></span>
         </div>
         <dl><dt>Limits</dt><dd>It can't see deception or command. College TrackMan units differ by park, so a calibration step is in progress.</dd></dl>
       </article>
@@ -163,14 +163,13 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
         <p>Grades where a pitch went, given the count and pitch type, separate from its stuff.</p>
         <dl>
           <dt>Target</dt><dd>Same RE24 run value as Stuff+</dd>
-          <dt>Inputs</dt><dd>Plate location, count, batter side and pitch type</dd>
-          <dt>Method</dt><dd>XGBoost, cross-fit by pitcher, on the same 100 / 10 scale</dd>
+          <dt>Inputs</dt><dd>Plate location, count, batter side, pitch type and pitcher hand</dd>
+          <dt>Method</dt><dd>Each pitch gets the average D1 run value of the 0.25 ft spot it crossed, for the same pitch type, hand, batter side and count. A pitcher's grade is pulled toward average by 120 pitches, on the same 100 / 10 scale.</dd>
         </dl>
         <div class="val">
-          <span><span class="num">0.84</span> odd/even reliability, D1</span>
-          <span><span class="num">0.14</span> correlation with second-half run prevention, D1</span>
+          <span>The earlier model-based version (XGBoost, cross-fit by pitcher): <span class="num">0.84</span> odd/even reliability and <span class="num">0.14</span> correlation with second-half run prevention, D1. The spot-based version hasn't been re-tested yet.</span>
         </div>
-        <dl><dt>Limits</dt><dd>It grades the result of the target, not the intended target, so a missed spot that works still grades well.</dd></dl>
+        <dl><dt>Limits</dt><dd>It grades where the pitch ended up, not where the catcher set up, so a missed spot that works still grades well.</dd></dl>
       </article>
 
       <article class="card" id="pitching">
@@ -185,18 +184,19 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
           <span><span class="num">0.25</span> correlation with second-half run prevention, D1. That's the best single grade, ahead of actual run prevention (<span class="num">0.22</span>) and the best Stuff+/Location+ blend (<span class="num">0.21</span>).</span>
           <span><span class="num">0.74</span> odd/even reliability</span>
         </div>
-        <dl><dt>Limits</dt><dd>It needs more pitches than Stuff+ to settle, and on the MLB data Stuff+ alone predicts better (0.28 vs 0.16).</dd></dl>
+        <dl><dt>Limits</dt><dd>It needs more pitches than Stuff+ to settle, and on the MLB data it doesn't beat Stuff+ (0.22 vs 0.24, 1,670 pitchers).</dd></dl>
       </article>
 
       <article class="card" id="whiff">
         <header><h3>Whiff+</h3><span class="tag">swing and miss</span></header>
-        <p>The chance a pitch gets a whiff, from its shape, how it plays off the fastball, where it crossed the plate and the count. It feeds Pitching+, the arsenal grades and the Pitch Design reports.</p>
+        <p>The chance a pitch gets a whiff, from its shape, how it plays off the fastball, where it crossed the plate and the count. It feeds the arsenal grades and the Pitch Design reports.</p>
         <dl>
           <dt>Inputs</dt><dd>Velo, IVB, HB, spin, extension and release, differences from the primary fastball, plate location, approach angles, count and platoon. Lefties are mirrored so one model learns from both hands.</dd>
           <dt>Method</dt><dd>XGBoost on whiffs per pitch, 5-fold cross-fit by pitcher, so no pitcher is graded by a model that saw his own games. New games are scored the same way.</dd>
         </dl>
         <div class="val">
           <span>Log loss <span class="num">.282</span>, <span class="num">14.6%</span> better than a flat whiff rate, with no pitcher leakage</span>
+          <span><span class="num">0.50</span> correlation of a 2025 Whiff+ with 2026 K% (897 pitchers). The old location-only Whiff+ managed 0.26.</span>
         </div>
         <dl><dt>Limits</dt><dd>It grades swing-and-miss only. Called strikes and contact quality come in through Pitching+.</dd></dl>
       </article>
@@ -209,7 +209,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
         </dl>
         <div class="val">
           <span><span class="num">0.36</span> correlation of a 2025 arsenal grade with 2026 run value per 100 (896 pitchers), vs 0.30 for Pitching+, 0.28 for Stuff+ and 0.22 for 2025 run value itself</span>
-          <span><span class="num">0.31</span> on 2023 → 2025</span>
+          <span><span class="num">0.32</span> on 2023 → 2025</span>
         </div>
         <dl><dt>Limits</dt><dd>The weights were set by hand and checked afterward. They aren't fitted.</dd></dl>
       </article>
@@ -222,9 +222,10 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
           <dt>Scale</dt><dd>100 = average hitter, 10 = one SD, with a minimum of 150 pitches</dd>
         </dl>
         <div class="val">
-          <span>The swing-value model's error is <span class="num">4.6%</span> below a flat-average baseline. Rankings were stable across model versions (r = <span class="num">0.996</span>).</span>
+          <span>The swing-value model's error is <span class="num">4.6%</span> below a flat-average baseline.</span>
+          <span>Stable skill: <span class="num">0.61</span> split-half and <span class="num">0.55</span> year-to-year correlation</span>
         </div>
-        <dl><dt>Limits</dt><dd>A year-to-year stability check is the next validation step.</dd></dl>
+        <dl><dt>Limits</dt><dd>It measures plate discipline more than production. It tracks chase rate closely but barely predicts a hitter's future wOBA.</dd></dl>
       </article>
 
       <article class="card" id="projections-v2">
@@ -237,10 +238,11 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
         <div class="tbl"><table>
           <thead><tr><th>Test</th><th>Pitchers</th><th>Hitters</th></tr></thead>
           <tbody>
-            <tr><td>5-fold CV, 2025 → 26</td><td class="n">0.32</td><td class="n">0.49</td></tr>
-            <tr><td>Held out, 2023 → 25</td><td class="n">0.24</td><td class="n">0.35</td></tr>
-            <tr><td>Forward, fit on the past only</td><td class="n">0.32</td><td class="n">0.46</td></tr>
-            <tr><td>Baseline: last year's xwOBA</td><td class="n">0.22</td><td class="n">0.38</td></tr>
+            <tr><td>5-fold CV, 2025 → 26</td><td class="n">0.40</td><td class="n">0.49</td></tr>
+            <tr><td>Held out, 2023 → 25</td><td class="n">0.27</td><td class="n">0.35</td></tr>
+            <tr><td>Forward, fit on the past only</td><td class="n">0.39</td><td class="n">0.46</td></tr>
+            <tr><td>Baseline: last year's xwOBA, CV</td><td class="n">0.32</td><td class="n">0.44</td></tr>
+            <tr><td>Baseline: last year's xwOBA, held out</td><td class="n">0.20</td><td class="n">0.27</td></tr>
           </tbody>
         </table></div>
         <dl><dt>Limits</dt><dd>College samples are small. Adding the 2024 season is the biggest remaining gain.</dd></dl>
@@ -263,7 +265,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
         <header><h3>Park Factors</h3><span class="tag">run environment</span></header>
         <p>wOBA and run factors for every D1 stadium, used for park-adjusted lines on player pages.</p>
         <dl>
-          <dt>Method</dt><dd>wOBA per PA at a park vs. the same teams' games elsewhere, pooled over all seasons and pulled toward 1.00 by 8,000 PA. Shared and neutral sites stay at 1.00.</dd>
+          <dt>Method</dt><dd>wOBA per PA at a park vs. the same teams' games elsewhere, pooled over all seasons and pulled toward 1.00 by 8,000 PA. Shared and tournament sites are left out of the pool, and a park that was shared every season stays at 1.00.</dd>
         </dl>
         <div class="val">
           <span>One season of a park is mostly noise (year-to-year raw ratio r = <span class="num">0.17</span>), so the factors pool every season.</span>
@@ -284,7 +286,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
         <header><h3>College-to-Pro Pitch Translation</h3><span class="tag">project plan</span></header>
         <p>Predict how a college pitcher's stuff will translate to pro ball, and which parts of it player development can realistically improve.</p>
         <dl>
-          <dt>Starts from</dt><dd>The <a href="https://d1dashboard.duckdns.org" target="_blank" rel="noopener">D1 Dashboard</a> draft tab already matches every drafted player and undrafted free agent to his college TrackMan data, and the Single-A and Triple-A sites grade those same pitchers with one Pro Stuff+ model. The college and pro data are already lined up.</dd>
+          <dt>Starts from</dt><dd>The <a href="https://d1dashboard.duckdns.org" target="_blank" rel="noopener">D1 Dashboard</a> draft tab already matches drafted college players and undrafted free agents to their college TrackMan data, and the Single-A and Triple-A sites grade those same pitchers with one Pro Stuff+ model. The college and pro data are already lined up.</dd>
           <dt>1. Clean</dt><dd>Every college park sets up TrackMan a little differently, so adjust for each park by comparing the same pitchers at different parks.</dd>
           <dt>2. Translate</dt><dd>Using pitchers who made it to affiliated ball, model how each college pitch's velocity, movement, release and approach angle relate to pro results like whiff rate and run value, and which traits hold up against better hitters.</dd>
           <dt>3. Separate</dt><dd>Arm slot and extension rarely change, but pitch usage, adding a cutter or better spin efficiency can be taught. With Hawk-Eye and KinaTrax data, look at which changes players made after signing and which ones stuck.</dd>
