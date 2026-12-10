@@ -90,7 +90,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
     <h1>Jason Hoffmann</h1>
     <p>I build pitch-level models and the websites that put them in front of coaches. I took one season of D1 TrackMan data and grew it into public sites covering D1, Single-A, Triple-A, the Arizona Fall League and MLB. Each model is tested on data it never saw, and the model cards below show how well it holds up.</p>
     <div class="facts">
-      <span><b>10M+</b> pitches modeled</span>
+      <span><b>10.7M</b> pitches modeled</span>
       <span><b>5</b> sites, D1 to MLB</span>
       <span><b>3</b> college seasons (2023, 2025, 2026)</span>
       <span>R · Python · SQL · XGBoost · Shiny</span>
@@ -219,7 +219,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
         <p>The hitter-side twin of Stuff+: was swinging (or taking) the right call on this pitch, compared with an average hitter?</p>
         <dl>
           <dt>Method</dt><dd>Three XGBoost models give each pitch an expected run value if swung at (with contact valued by exit velo and launch angle), an expected value if taken, and an average swing probability. Decision runs = (swing − p_swing) × (xRV_swing − xRV_take).</dd>
-          <dt>Scale</dt><dd>100 = average hitter, 10 = one SD, with a minimum of 150 pitches</dd>
+          <dt>Scale</dt><dd>100 = average hitter and 10 = one SD, set on hitters with 300+ pitches. The leaderboard lists every hitter with 30+ pitches.</dd>
         </dl>
         <div class="val">
           <span>The swing-value model's error is <span class="num">4.6%</span> below a flat-average baseline.</span>
