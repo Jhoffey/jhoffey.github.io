@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Five studies on D1 and pro pitch-tracking data: college-to-pro carryover, stabilization, park calibration, times through the order and conference strength.">
+<title>Research · Jason Hoffmann</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../">← Jason Hoffmann · portfolio</a>
+    <nav><a href="../research/">Research</a><a href="../case-studies/model-audit.html">Model audit</a><a href="../case-studies/pitch-design.html">Pitch design walkthrough</a><a href="../#about">Contact</a></nav></div>
+  <main class="article">
+
+<div class="eyebrow"><span class="seam"></span>Research · November 2026</div>
+<h1>What college TrackMan data can and can't tell you</h1>
+<p class="lede">Five studies on 4.2 million D1 pitches (2023, 2025, 2026) and 1.6 million 2026 pro pitches converted from Statcast into the same format. Each one answers a question a draft room, a development staff or my own site depends on.</p>
+<div class="toc"><b>Studies</b><ol>
+<li><a href="#college-to-pro">College to pro: what carries over</a></li>
+<li><a href="#stabilization">When college stats become real</a></li>
+<li><a href="#park-calibration">TrackMan unit calibration by park</a></li>
+<li><a href="#times-through-order">Times through the order in college</a></li>
+<li><a href="#conference">Conference translation factors</a></li></ol></div>
+<h2 id="summary">Summary</h2>
+<p>These five studies use 4.2 million D1 TrackMan pitches and 1.6
+million 2026 pro pitches (MLB, Triple-A and Single-A Florida State
+League, converted from Statcast into the same format). Each study
+answers one question the college site depends on.</p>
+<ul>
+<li><p><strong>College to pro.</strong> A pitcher's physical traits
+carry over (release height r = 0.80, fastball IVB 0.77, extension 0.75,
+velo 0.65), but college results barely do (K% 0.18, xwOBA 0.04). For
+hitters, contact quality and swing habits carry (EV90 0.70, whiff% 0.57,
+chase% 0.52), while college wOBA and xwOBA do not (0.12, 0.14).</p></li>
+<li><p><strong>Stabilization.</strong> Most college stats become
+reliable faster than the same stats in MLB, because D1 talent is spread
+much wider. A D1 hitter's xwOBA is half signal after 123 PA, against 245
+PA in MLB. Stuff+ is reliable within a handful of pitches at every
+level.</p></li>
+<li><p><strong>TrackMan units by park.</strong> D1 parks disagree with
+each other far more than MLB parks: 3 times as much on exit velo (1 SD =
+1.4 mph vs 0.47) and 4 times as much on extension (0.17 ft vs 0.045).
+The differences repeat year to year, so they can be corrected. Altitude
+parks (Air Force, Utah Valley, Texas Tech) also show real physics: less
+fastball ride and more exit velo.</p></li>
+<li><p><strong>Times through the order.</strong> College starters get
+steadily worse with every batter, about 1.5 xwOBA points per hitter,
+with no extra jump at the second time through. Lost velocity is the
+clearest warning sign: each 1 mph below the pitcher's early-game
+fastball adds about 19 points of xwOBA.</p></li>
+<li><p><strong>Conference translation.</strong> Schedule strength is
+worth about 40 points of xwOBA between the toughest conference (SEC) and
+the easiest (Patriot). Adjusting for it lowers the error when predicting
+how transfers hit the next season (xwOBA 0.057 to 0.054, K% 0.061 to
+0.057).</p></li>
+</ul>
+<h2 id="data">Data</h2>
+<table style="width:98%;">
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 13%" />
+<col style="width: 53%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Source</strong></th>
+<th style="text-align: left;"><strong>Pitches</strong></th>
+<th style="text-align: left;"><strong>Notes</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">D1 2023 (TrackMan)</td>
+<td style="text-align: left;">929,775</td>
+<td style="text-align: left;">Feb to May 24 (the file stops at the Excel
+row limit)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D1 2025 (TrackMan)</td>
+<td style="text-align: left;">1,759,008</td>
+<td style="text-align: left;">Full season after the re-pull</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">D1 2026 (TrackMan)</td>
+<td style="text-align: left;">1,532,411</td>
+<td style="text-align: left;">Feb 6 to Jun 20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MLB 2026 (Statcast)</td>
+<td style="text-align: left;">728,343</td>
+<td style="text-align: left;">Converted to TrackMan columns</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Triple-A 2026 (Statcast)</td>
+<td style="text-align: left;">673,502</td>
+<td style="text-align: left;">All Triple-A parks</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Single-A 2026 (Statcast, FSL)</td>
+<td style="text-align: left;">195,398</td>
+<td style="text-align: left;">Florida State League only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="college-to-pro">1. College to pro: what carries over</h2>
+<blockquote>
+<p><strong>Answer:</strong> pitch shape and hitter contact quality
+survive the jump to pro ball. College results do not. A draft or portal
+grade should lean on EV90, whiff%, chase% and pitch traits, and give
+college wOBA, xwOBA and K% little weight.</p>
+</blockquote>
+<h3 id="how">How</h3>
+<ul>
+<li><p>Every 2026 pro player was matched to D1 seasons by name
+(normalized), with D1 teams only and names unique within a season.
+Handedness had to match. Pitchers also had to throw a fastball within 5
+mph and release within 1 ft of their college numbers. Pro players with
+an MLB ID under 680000 (drafted before about 2019) were
+excluded.</p></li>
+<li><p>The match found 311 pitcher-levels and 294 hitter-levels. Spot
+checks of the MLB group (Skenes, Langford, Crews, Kurtz, Teel, Burns,
+Dollander and others) were correct. A few common names in the 2025 group
+look doubtful, so expect a small share of false matches.</p></li>
+<li><p>Each player's most recent college season was compared with his
+2026 pro line, with at least 60 PA (or batters faced) at both levels:
+147 pitchers and 164 hitters.</p></li>
+</ul>
+<p><img src="img/college_to_pro.png" /></p>
+<p><em>Correlation of each stat between a player's last D1 season and
+his 2026 pro season. Pro samples are small (60+ PA), so every value
+understates the true carry-over.</em></p>
+<h3 id="what-changes-at-the-next-level">What changes at the next
+level</h3>
+<table style="width:97%;">
+<colgroup>
+<col style="width: 34%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Hitters (n = 164)</strong></th>
+<th style="text-align: left;"><strong>College</strong></th>
+<th style="text-align: left;"><strong>Pro</strong></th>
+<th style="text-align: left;"><strong>Change</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">K%</td>
+<td style="text-align: left;">15.8%</td>
+<td style="text-align: left;">24.3%</td>
+<td style="text-align: left;">+8.5 pts</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Whiff% per swing</td>
+<td style="text-align: left;">21.0%</td>
+<td style="text-align: left;">27.7%</td>
+<td style="text-align: left;">+6.7 pts</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Z-Contact%</td>
+<td style="text-align: left;">86.6%</td>
+<td style="text-align: left;">80.7%</td>
+<td style="text-align: left;">−6.0 pts</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Avg exit velo</td>
+<td style="text-align: left;">89.8 mph</td>
+<td style="text-align: left;">87.2 mph</td>
+<td style="text-align: left;">−2.6 mph</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">xwOBA</td>
+<td style="text-align: left;">.414</td>
+<td style="text-align: left;">.311</td>
+<td style="text-align: left;">−.103</td>
+</tr>
+</tbody>
+</table>
+<p>Pitchers kept their shape and gained about 1 mph of velo on average.
+Their Stuff+ fell about 5 points, but that's because each pro level is
+graded against its own league, so 100 means an average pitch at that
+level.</p>
+<h3 id="can-college-stats-predict-pro-outcomes">Can college stats
+predict pro outcomes?</h3>
+<table style="width:98%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 6%" />
+<col style="width: 20%" />
+<col style="width: 17%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Pro outcome</strong></th>
+<th style="text-align: left;"><strong>n</strong></th>
+<th style="text-align: left;"><strong>Model (5-fold CV r)</strong></th>
+<th style="text-align: left;"><strong>Same stat alone</strong></th>
+<th style="text-align: left;"><strong>Strongest inputs</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Hitter K%</td>
+<td style="text-align: left;">164</td>
+<td style="text-align: left;">0.46</td>
+<td style="text-align: left;">0.41</td>
+<td style="text-align: left;">Whiff%, K%, Z-Contact%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hitter BB%</td>
+<td style="text-align: left;">164</td>
+<td style="text-align: left;">0.46</td>
+<td style="text-align: left;">0.42</td>
+<td style="text-align: left;">Chase% (lower = more walks)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hitter xwOBA</td>
+<td style="text-align: left;">164</td>
+<td style="text-align: left;">0.35</td>
+<td style="text-align: left;">0.37</td>
+<td style="text-align: left;">Exit velo; no gain over xwOBA alone</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pitcher K%</td>
+<td style="text-align: left;">147</td>
+<td style="text-align: left;">0.18</td>
+<td style="text-align: left;">0.25</td>
+<td style="text-align: left;">Best-pitch Stuff+; too noisy to beat K%
+alone</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pitcher xwOBA</td>
+<td style="text-align: left;">147</td>
+<td style="text-align: left;">0.03</td>
+<td style="text-align: left;">0.03</td>
+<td style="text-align: left;">Nothing predicts it at this sample
+size</td>
+</tr>
+</tbody>
+</table>
+<h3 id="how-id-apply-it">How I’d apply it</h3>
+<ul>
+<li><p>Add a "Pro outlook" column to Draft &amp; Portal built on hitter
+process stats (EV90, whiff%, chase%, Z-swing%) and pitcher traits (velo,
+IVB, extension, best-pitch Stuff+).</p></li>
+<li><p>Next: add 2024 and 2025 pro Statcast to triple the sample, and
+match on the MLB draft list instead of names.</p></li>
+</ul>
+<h3 id="limits">Limits</h3>
+<ul>
+<li><p>Survivor bias: only signed players who reached these three
+leagues appear. Single-A covers the Florida State League only.</p></li>
+<li><p>TrackMan (college) and Hawk-Eye (pro) measure some things
+differently. For example, extension reads about 0.5 ft longer in the pro
+data, so read the level changes as "system + development," not
+development alone.</p></li>
+</ul>
+<h2 id="stabilization">2. When college stats become real</h2>
+<blockquote>
+<p><strong>Answer:</strong> D1 stats settle faster than MLB stats, often
+in half the sample. Hitter xwOBA reaches r = 0.5 at 123 PA in D1 vs 245
+in MLB, and pitcher CSW% at 219 pitches vs 507. The site's minimums and
+regression amounts can be set from this table instead of by feel.</p>
+</blockquote>
+<h3 id="how-1">How</h3>
+<p>For each stat and sample size n, I took every player-season with at
+least 2n opportunities, randomly split 2n of them into two halves and
+correlated the halves across players, repeating 12 times. The
+stabilization point is the sample at which a stat is half signal and
+half noise (r = 0.5), fitted from r = n / (n + M). Opportunities are PA
+for rate stats, balls in play for contact stats, swings for whiff and
+contact, out-of-zone pitches for chase, and pitches for Stuff+ and
+CSW%.</p>
+<p><img src="img/stabilization.png" /></p>
+<p><em>Sample needed before half of a stat's spread is real skill.
+Shorter bars mean the stat settles faster.</em></p>
+<table style="width:98%;">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 23%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Stat</strong></th>
+<th style="text-align: left;"><strong>Counted in</strong></th>
+<th style="text-align: left;"><strong>D1</strong></th>
+<th style="text-align: left;"><strong>MLB</strong></th>
+<th style="text-align: left;"><strong>AAA</strong></th>
+<th style="text-align: left;"><strong>Single-A</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Hitter K%</td>
+<td style="text-align: left;">PA</td>
+<td style="text-align: left;">53</td>
+<td style="text-align: left;">50</td>
+<td style="text-align: left;">56</td>
+<td style="text-align: left;">45</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hitter BB%</td>
+<td style="text-align: left;">PA</td>
+<td style="text-align: left;">124</td>
+<td style="text-align: left;">116</td>
+<td style="text-align: left;">130</td>
+<td style="text-align: left;">113</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hitter chase%</td>
+<td style="text-align: left;">out-of-zone pitches</td>
+<td style="text-align: left;">66</td>
+<td style="text-align: left;">61</td>
+<td style="text-align: left;">70</td>
+<td style="text-align: left;">55</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hitter whiff%</td>
+<td style="text-align: left;">swings</td>
+<td style="text-align: left;">46</td>
+<td style="text-align: left;">49</td>
+<td style="text-align: left;">55</td>
+<td style="text-align: left;">45</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hitter avg EV</td>
+<td style="text-align: left;">balls in play</td>
+<td style="text-align: left;">21</td>
+<td style="text-align: left;">28</td>
+<td style="text-align: left;">38</td>
+<td style="text-align: left;">27</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hitter hard-hit%</td>
+<td style="text-align: left;">balls in play</td>
+<td style="text-align: left;">19</td>
+<td style="text-align: left;">43</td>
+<td style="text-align: left;">47</td>
+<td style="text-align: left;">37</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hitter xwOBA</td>
+<td style="text-align: left;">PA</td>
+<td style="text-align: left;">123</td>
+<td style="text-align: left;">245</td>
+<td style="text-align: left;">254</td>
+<td style="text-align: left;">289</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hitter wOBA</td>
+<td style="text-align: left;">PA</td>
+<td style="text-align: left;">188</td>
+<td style="text-align: left;">511</td>
+<td style="text-align: left;">478</td>
+<td style="text-align: left;">423</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pitcher K%</td>
+<td style="text-align: left;">batters faced</td>
+<td style="text-align: left;">61</td>
+<td style="text-align: left;">81</td>
+<td style="text-align: left;">112</td>
+<td style="text-align: left;">69</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pitcher BB%</td>
+<td style="text-align: left;">batters faced</td>
+<td style="text-align: left;">140</td>
+<td style="text-align: left;">240</td>
+<td style="text-align: left;">124</td>
+<td style="text-align: left;">72</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pitcher CSW%</td>
+<td style="text-align: left;">pitches</td>
+<td style="text-align: left;">219</td>
+<td style="text-align: left;">507</td>
+<td style="text-align: left;">462</td>
+<td style="text-align: left;">300</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pitcher whiff%</td>
+<td style="text-align: left;">swings</td>
+<td style="text-align: left;">75</td>
+<td style="text-align: left;">101</td>
+<td style="text-align: left;">100</td>
+<td style="text-align: left;">77</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Stuff+</td>
+<td style="text-align: left;">pitches</td>
+<td style="text-align: left;">under 5</td>
+<td style="text-align: left;">under 5</td>
+<td style="text-align: left;">under 5</td>
+<td style="text-align: left;">under 5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Location+</td>
+<td style="text-align: left;">pitches</td>
+<td style="text-align: left;">37</td>
+<td style="text-align: left;">47</td>
+<td style="text-align: left;">69</td>
+<td style="text-align: left;">44</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pitching+</td>
+<td style="text-align: left;">pitches</td>
+<td style="text-align: left;">94</td>
+<td style="text-align: left;">173</td>
+<td style="text-align: left;">124</td>
+<td style="text-align: left;">89</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pitcher xwOBA allowed</td>
+<td style="text-align: left;">batters faced</td>
+<td style="text-align: left;">273</td>
+<td style="text-align: left;">332</td>
+<td style="text-align: left;">523</td>
+<td style="text-align: left;">218</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pitcher EV allowed</td>
+<td style="text-align: left;">balls in play</td>
+<td style="text-align: left;">115</td>
+<td style="text-align: left;">155</td>
+<td style="text-align: left;">165</td>
+<td style="text-align: left;">226</td>
+</tr>
+</tbody>
+</table>
+<h3 id="how-id-apply-it-1">How I’d apply it</h3>
+<ul>
+<li><p>Leaderboard minimums: about 125 PA for hitter xwOBA, 60 BF for
+pitcher K%, 140 BF for BB%, 50 out-of-zone pitches for chase%.</p></li>
+<li><p>Pulse and projections: the regression constant for a stat should
+be close to its stabilization point. Pulse pulls toward average by 60
+PA, which fits K% and whiff% but under-regresses xwOBA (123 PA in
+D1).</p></li>
+<li><p>Stuff+ needs almost no sample, so it can be shown for any pitcher
+with a few pitches. Pitching+ needs about 100 pitches.</p></li>
+</ul>
+<h3 id="limits-1">Limits</h3>
+<p>The fast college numbers come from D1's wide talent spread (SEC to
+SWAC in one pool). Within a single conference, stats settle more slowly.
+Stuff+ settles almost at once because the same pitcher repeats the same
+pitch shapes; it measures the pitch, not the outcome.</p>
+<h2 id="park-calibration">3. TrackMan unit calibration by park</h2>
+<blockquote>
+<p><strong>Answer:</strong> D1 TrackMan units disagree enough to move
+grades. Exit velo varies 3 times more by park than in MLB and extension
+4 times more, and a park's bias repeats from one season to the next. A
+park correction belongs in step 1 of the pipeline, before Stuff+ and
+xwOBA are built.</p>
+</blockquote>
+<h3 id="how-2">How</h3>
+<p>For every pitcher-game (or hitter-game for exit velo), I fit value =
+pitcher (or hitter) + park, with the park effect pulled toward zero by 8
+games. Pitchers who appear in many parks separate the unit from the
+player. The same model ran on MLB and Triple-A as a benchmark. Each
+season was fit separately to test whether the effects repeat.</p>
+<p><img src="img/park_units.png" /></p>
+<p><em>How much parks differ (1 standard deviation of the park effects).
+D1 2026 has 234 parks with 40+ pitcher-games; MLB has 30.</em></p>
+<table style="width:98%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 15%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Measure</strong></th>
+<th style="text-align: left;"><strong>D1 park SD</strong></th>
+<th style="text-align: left;"><strong>MLB park SD</strong></th>
+<th style="text-align: left;"><strong>Same park 2025 → 26
+(r)</strong></th>
+<th style="text-align: left;"><strong>Odd vs even games
+(r)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Fastball velo</td>
+<td style="text-align: left;">0.28 mph</td>
+<td style="text-align: left;">0.15 mph</td>
+<td style="text-align: left;">0.56</td>
+<td style="text-align: left;">0.65</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fastball IVB</td>
+<td style="text-align: left;">0.80 in</td>
+<td style="text-align: left;">0.77 in</td>
+<td style="text-align: left;">0.81</td>
+<td style="text-align: left;">0.85</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fastball spin</td>
+<td style="text-align: left;">20 rpm</td>
+<td style="text-align: left;">14 rpm</td>
+<td style="text-align: left;">0.55</td>
+<td style="text-align: left;">0.70</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Extension</td>
+<td style="text-align: left;">0.17 ft</td>
+<td style="text-align: left;">0.045 ft</td>
+<td style="text-align: left;">0.45</td>
+<td style="text-align: left;">0.96</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Release height</td>
+<td style="text-align: left;">0.10 ft</td>
+<td style="text-align: left;">0.06 ft</td>
+<td style="text-align: left;">0.72</td>
+<td style="text-align: left;">0.93</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Exit velo</td>
+<td style="text-align: left;">1.40 mph</td>
+<td style="text-align: left;">0.47 mph</td>
+<td style="text-align: left;">0.35</td>
+<td style="text-align: left;">0.46</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Stuff+</td>
+<td style="text-align: left;">0.97 pts</td>
+<td style="text-align: left;">1.06 pts</td>
+<td style="text-align: left;">0.67</td>
+<td style="text-align: left;">0.71</td>
+</tr>
+</tbody>
+</table>
+<h3 id="notable-parks-2026">Notable parks, 2026</h3>
+<ul>
+<li><p><strong>Falcon Field (Air Force):</strong> fastball IVB −4.3 in,
+Stuff+ −5.3. This is real altitude physics (thin air means less ride),
+not a broken unit.</p></li>
+<li><p><strong>Dan Law Field (Texas Tech) and UCCU Ballpark (Utah
+Valley):</strong> IVB −2.4 and −1.9 in, exit velo +3.0 and +3.4 mph,
+again consistent with altitude.</p></li>
+<li><p><strong>CSU Bakersfield (Nielsen):</strong> exit velo −4.4 mph
+with Stuff+ +2.1, a likely unit reading low on batted balls and high on
+pitch shape.</p></li>
+<li><p><strong>Alabama State:</strong> extension −0.71 ft, the largest
+extension bias in D1.</p></li>
+</ul>
+<h3 id="how-id-apply-it-2">How I’d apply it</h3>
+<ul>
+<li><p>Add adjusted columns (velo, IVB, spin, extension, exit velo) that
+remove each park's pooled multi-season effect. Keep altitude parks'
+movement as is for scouting, but adjust it when grading a pitcher's true
+stuff.</p></li>
+<li><p>Re-run Stuff+ and xwOBA on the adjusted inputs and compare
+projections accuracy.</p></li>
+</ul>
+<h3 id="limits-2">Limits</h3>
+<p>A park effect mixes unit bias, real physics (altitude, weather) and
+who pitches there most. Home pitchers carry most of a park's games, so
+effects for parks with few visiting pitchers are less certain. Exit velo
+is the noisiest (odd/even r = 0.46).</p>
+<h2 id="times-through-order">4. Times through the order in college</h2>
+<blockquote>
+<p><strong>Answer:</strong> college starters wear down steadily, about
+1.5 xwOBA points per batter faced, with no cliff at the second or third
+time through. Lost velocity is the signal to act on: each 1 mph below a
+pitcher's early-game fastball adds about 19 points of xwOBA, nearly the
+same as in MLB (22).</p>
+</blockquote>
+<h3 id="how-3">How</h3>
+<p>This uses 512,700 PA by D1 starters (2023 to 2026) and 105,625 by MLB
+starters (2026). The model is xwOBA per PA = batter number in the game +
+batter quality + pitcher quality (both season xwOBA, shrunk by 100 PA) +
+platoon + home field + season. A second version adds pitch count and
+fastball velo vs. the pitcher's first 15 fastballs, which separates
+fatigue from familiarity. Standard errors are clustered by game. The
+approach follows Brill, Deshpande and Wyner's Bayesian analysis of the
+MLB penalty.</p>
+<p><img src="img/times_through_order.png" /></p>
+<p><em>Adjusted xwOBA by batter faced, compared with the leadoff hitter.
+Dashed lines mark the start of each time through the order.</em></p>
+<table style="width:98%;">
+<colgroup>
+<col style="width: 36%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: left;"><strong>D1 starters</strong></th>
+<th style="text-align: left;"><strong>MLB starters</strong></th>
+<th style="text-align: left;"><strong>AAA starters</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Raw xwOBA, 1st / 2nd / 3rd time</td>
+<td style="text-align: left;">.330 / .342 / .340</td>
+<td style="text-align: left;">.282 / .296 / .306</td>
+<td style="text-align: left;">.309 / .321 / .336</td>
+</tr>
+<tr class="even">
+<td>Steady trend per batter</td>
+<td style="text-align: left;">+1.5 pts (±0.2)</td>
+<td style="text-align: left;">+0.2 pts (±0.6)</td>
+<td style="text-align: left;">+1.4 pts (±0.6)</td>
+</tr>
+<tr class="odd">
+<td>Extra jump at 2nd time</td>
+<td style="text-align: left;">+2.6 (±2.5), none</td>
+<td style="text-align: left;">+12.8 (±6.1)</td>
+<td style="text-align: left;">−2.0 (±6.5), none</td>
+</tr>
+<tr class="even">
+<td>Extra jump at 3rd time</td>
+<td style="text-align: left;">−10.7 (±2.7)</td>
+<td style="text-align: left;">+1.7 (±6.2), none</td>
+<td style="text-align: left;">−2.5 (±7.0), none</td>
+</tr>
+<tr class="odd">
+<td>Per 1 mph of lost velo</td>
+<td style="text-align: left;">+19.2 pts (±0.5)</td>
+<td style="text-align: left;">+21.6 pts (±1.2)</td>
+<td style="text-align: left;">+21.8 pts (±1.5)</td>
+</tr>
+<tr class="even">
+<td>Starts reaching a 3rd time through</td>
+<td style="text-align: left;">53%</td>
+<td style="text-align: left;">81%</td>
+<td style="text-align: left;">54%</td>
+</tr>
+</tbody>
+</table>
+<p>The negative "jump" at the third time in college is selection:
+coaches only leave a starter in for a third trip when he is dealing that
+day, so the hitters who see him a third time face his best outings. MLB
+shows the classic second-time jump, but in college the penalty is a
+steady climb from the first batter.</p>
+<h3 id="how-id-apply-it-3">How I’d apply it</h3>
+<ul>
+<li><p>Add a "velo fade" line to pitcher pages: how many mph he loses by
+pitch count, and the xwOBA cost.</p></li>
+<li><p>Feed the velo-drop effect into a workload monitor and the matchup
+simulator instead of a fixed times-through-the-order penalty.</p></li>
+</ul>
+<h3 id="limits-3">Limits</h3>
+<p>Pitch count and batter number move together, so their separate
+effects aren't reliable; only the velo effect is reported. Lineup order
+isn't fully captured by batter quality, which shows in the zigzag within
+the first time through.</p>
+<h2 id="conference">5. Conference translation factors</h2>
+<blockquote>
+<p><strong>Answer:</strong> the gap between the toughest and easiest D1
+schedules is about 40 points of xwOBA for hitters. An SEC hitter with a
+.350 xwOBA would project to about .390 against a Patriot League
+schedule. The translation improves predictions for players who switch
+conferences.</p>
+</blockquote>
+<h3 id="how-4">How</h3>
+<p>For each season, every PA's xwOBA (and separately K% and BB%) =
+hitter + pitcher + hitter's conference + pitcher's conference. Player
+effects are shrunk toward their conference, using shrinkage set from
+Study 2 (270 PA for xwOBA, 60 for K%, 140 for BB%). Conference effects
+are left nearly unshrunk. Non-conference games link the conferences:
+about half of all PA cross conferences. A conference's schedule
+toughness is the average pitching (or hitting) its players face.</p>
+<p><img src="img/conference_ladder.png" /></p>
+<p><em>Schedule toughness by conference, 2026, compared with the average
+conference. Conferences with fewer than 3,000 tracked PA are left
+out.</em></p>
+<h3 id="does-it-work-on-transfers">Does it work on transfers?</h3>
+<p>Players who changed conferences between seasons (100+ PA both years)
+are the test. If the translation is right, the change in their line
+should follow the change in schedule, with a slope near 1.</p>
+<table style="width:98%;">
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 11%" />
+<col style="width: 31%" />
+<col style="width: 10%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>2025 → 2026 movers</strong></th>
+<th style="text-align: left;"><strong>Players</strong></th>
+<th style="text-align: left;"><strong>r (predicted vs actual
+change)</strong></th>
+<th style="text-align: left;"><strong>Slope</strong></th>
+<th style="text-align: left;"><strong>Error before → after</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Hitters, xwOBA</td>
+<td style="text-align: left;">152</td>
+<td style="text-align: left;">0.32</td>
+<td style="text-align: left;">1.34</td>
+<td style="text-align: left;">.057 → .054</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hitters, K%</td>
+<td style="text-align: left;">152</td>
+<td style="text-align: left;">0.34</td>
+<td style="text-align: left;">0.92</td>
+<td style="text-align: left;">.061 → .057</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hitters, BB%</td>
+<td style="text-align: left;">152</td>
+<td style="text-align: left;">0.06</td>
+<td style="text-align: left;">0.30</td>
+<td style="text-align: left;">.040 → .040</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pitchers, xwOBA</td>
+<td style="text-align: left;">104</td>
+<td style="text-align: left;">0.41</td>
+<td style="text-align: left;">1.44</td>
+<td style="text-align: left;">.054 → .050</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pitchers, K%</td>
+<td style="text-align: left;">104</td>
+<td style="text-align: left;">0.13</td>
+<td style="text-align: left;">0.71</td>
+<td style="text-align: left;">.058 → .058</td>
+</tr>
+</tbody>
+</table>
+<p>xwOBA and hitter K% translate well, with slopes near or a bit above
+1, so the factors may be slightly too small. Walk rate doesn't depend on
+the schedule, which fits Study 2: walks are mostly a hitter's own skill.
+The 2023 → 2025 check has only 57 hitters and 32 pitchers and points the
+same way for hitters. It is too small to judge for pitchers.</p>
+<h3 id="how-id-apply-it-4">How I’d apply it</h3>
+<ul>
+<li><p>Add a "translated line" to Draft &amp; Portal cards: the player's
+xwOBA and K% against an average D1 schedule and against the target
+school's conference.</p></li>
+<li><p>Publish the conference ladder on the Teams page next to the power
+rating.</p></li>
+</ul>
+<h3 id="limits-4">Limits</h3>
+<p>Only TrackMan-tracked games are included, so conferences with thin
+coverage (Pac-12 remnants, NEC, Independents) are less certain.
+Transfers who change role or get hurt add noise to the test.</p>
+<h3 id="appendix-methods-and-files">Appendix: methods and files</h3>
+<ul>
+<li><p>Plate appearances use only rows that end a PA (strikeout, walk,
+in play, hit by pitch), one per game, inning, half, PA and batter. xwOBA
+uses the site's contact model for balls in play and actual results
+otherwise. wOBA weights: BB .69, HBP .72, 1B .88, 2B 1.25, 3B 1.59, HR
+2.04.</p></li>
+<li><p>Strike zone for chase and zone stats: |plate side| ≤ 0.83 ft and
+height 1.5 to 3.5 ft.</p></li>
+<li><p>Each study is one script (college to pro, units, stabilization,
+times through the order, conferences), and every result table is saved
+as CSV. Code is available on request.</p></li>
+</ul>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><p>Brill, Deshpande and Wyner, "A Bayesian analysis of the time
+through the order penalty in baseball"
+(arxiv.org/abs/2210.06724).</p></li>
+<li><p>Judge, Wheatley-Schaller and O'Rourke, "Prospectus Feature: The
+Need for Adjusted Exit Velocity," Baseball Prospectus, 2016.</p></li>
+<li><p>FanGraphs, "Stuff+, Location+, and Pitching+ Primer" (Stuff+
+stabilizes in about 80 pitches under their method).</p></li>
+</ul>
+
+
+  </main>
+  <footer>Jason Hoffmann · <a href="mailto:jasonhoffmann2021@gmail.com">jasonhoffmann2021@gmail.com</a> · <a href="https://www.linkedin.com/in/jason-hoffmann-90088b235/">LinkedIn</a> · <a href="https://github.com/Jhoffey">GitHub</a></footer>
+</div>
+</body>
+</html>

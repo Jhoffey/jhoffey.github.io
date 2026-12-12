@@ -77,6 +77,16 @@ td.n { font-family: var(--mono); text-align: right; white-space: nowrap; }
 .research { display: grid; gap: 12px; }
 .note { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--seam); padding: 14px 16px; display: grid; gap: 6px; }
 .note p { margin: 0; font-size: .92rem; }
+.mini { margin: 0; } .mini figcaption { font-size: .78rem; color: var(--muted); }
+.cases { display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.case { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--seam); padding: 16px; display:grid; gap:8px; align-content:start; text-decoration:none; color: var(--ink); }
+.case:hover { border-color: var(--accent); }
+.case p { margin:0; font-size:.92rem; color: var(--muted); }
+.case .go { font-family: var(--mono); font-size: .8rem; color: var(--accent); }
+.about { background: var(--surface); border: 1px solid var(--line); padding: 18px; display:grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.about p { margin: 0 0 8px; }
+.contact { display:grid; gap: 6px; font-family: var(--mono); font-size: .85rem; }
+.note a.more { font-family: var(--mono); font-size: .8rem; }
 footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 16px; }
 @media (max-width: 520px) { dl { grid-template-columns: 1fr; gap: 2px; } dd { margin-bottom: 6px; } }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
@@ -95,6 +105,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
       <span><b>3</b> college seasons (2023, 2025, 2026)</span>
       <span>R · Python · SQL · XGBoost · Shiny</span>
     </div>
+    <div class="facts"><a href="#cases-h">Case studies</a><a href="research/">Research</a><a href="#about">About &amp; contact</a><a href="assets/Hoffmann_WorkPortfolio_2026.pdf">Portfolio PDF</a></div>
   </header>
 
   <section aria-labelledby="sites-h">
@@ -184,6 +195,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
           <span><span class="num">0.25</span> correlation with second-half run prevention, D1. That's the best single grade, ahead of actual run prevention (<span class="num">0.22</span>) and the best Stuff+/Location+ blend (<span class="num">0.21</span>).</span>
           <span><span class="num">0.74</span> odd/even reliability</span>
         </div>
+        <figure class="mini" aria-label="Correlation with second-half run prevention, D1"><svg viewBox="0 0 440 72" width="100%" role="img" font-family="IBM Plex Sans, sans-serif" font-size="12"><text x="142" y="17" text-anchor="end" style="fill:var(--ink)">Pitching+</text><rect x="150" y="6" width="178.6" height="14" rx="2" style="fill:var(--accent)"/><text x="333.6" y="17" style="fill:var(--ink);font-family:var(--mono)" font-size="11">.25</text><text x="142" y="39" text-anchor="end" style="fill:var(--ink)">Actual run prevention</text><rect x="150" y="28" width="157.1" height="14" rx="2" style="fill:var(--line)"/><text x="312.1" y="39" style="fill:var(--ink);font-family:var(--mono)" font-size="11">.22</text><text x="142" y="61" text-anchor="end" style="fill:var(--ink)">Stuff+/Location+ blend</text><rect x="150" y="50" width="150.0" height="14" rx="2" style="fill:var(--line)"/><text x="305.0" y="61" style="fill:var(--ink);font-family:var(--mono)" font-size="11">.21</text></svg><figcaption>Correlation with second-half run prevention, D1</figcaption></figure>
         <dl><dt>Limits</dt><dd>It needs more pitches than Stuff+ to settle, and on the MLB data it doesn't beat Stuff+ (0.22 vs 0.24, 1,670 pitchers).</dd></dl>
       </article>
 
@@ -198,6 +210,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
           <span>Log loss <span class="num">.282</span>, <span class="num">14.6%</span> better than a flat whiff rate, with no pitcher leakage</span>
           <span><span class="num">0.50</span> correlation of a 2025 Whiff+ with 2026 K% (897 pitchers). The old location-only Whiff+ managed 0.26.</span>
         </div>
+        <figure class="mini" aria-label="Correlation with next-season K%, 897 pitchers"><svg viewBox="0 0 440 50" width="100%" role="img" font-family="IBM Plex Sans, sans-serif" font-size="12"><text x="142" y="17" text-anchor="end" style="fill:var(--ink)">Whiff+ (2025)</text><rect x="150" y="6" width="192.3" height="14" rx="2" style="fill:var(--accent)"/><text x="347.3" y="17" style="fill:var(--ink);font-family:var(--mono)" font-size="11">.50</text><text x="142" y="39" text-anchor="end" style="fill:var(--ink)">Old location-only Whiff+</text><rect x="150" y="28" width="100.0" height="14" rx="2" style="fill:var(--line)"/><text x="255.0" y="39" style="fill:var(--ink);font-family:var(--mono)" font-size="11">.26</text></svg><figcaption>Correlation with next-season K%, 897 pitchers</figcaption></figure>
         <dl><dt>Limits</dt><dd>It grades swing-and-miss only. Called strikes and contact quality come in through Pitching+.</dd></dl>
       </article>
       <article class="card" id="arsenal-grades">
@@ -211,6 +224,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
           <span><span class="num">0.36</span> correlation of a 2025 arsenal grade with 2026 run value per 100 (896 pitchers), vs 0.30 for Pitching+, 0.28 for Stuff+ and 0.22 for 2025 run value itself</span>
           <span><span class="num">0.32</span> on 2023 → 2025</span>
         </div>
+        <figure class="mini" aria-label="2025 grade vs 2026 run value per 100, 896 pitchers"><svg viewBox="0 0 440 94" width="100%" role="img" font-family="IBM Plex Sans, sans-serif" font-size="12"><text x="142" y="17" text-anchor="end" style="fill:var(--ink)">Arsenal grade</text><rect x="150" y="6" width="200.0" height="14" rx="2" style="fill:var(--accent)"/><text x="355.0" y="17" style="fill:var(--ink);font-family:var(--mono)" font-size="11">.36</text><text x="142" y="39" text-anchor="end" style="fill:var(--ink)">Pitching+</text><rect x="150" y="28" width="166.7" height="14" rx="2" style="fill:var(--line)"/><text x="321.7" y="39" style="fill:var(--ink);font-family:var(--mono)" font-size="11">.30</text><text x="142" y="61" text-anchor="end" style="fill:var(--ink)">Stuff+</text><rect x="150" y="50" width="155.6" height="14" rx="2" style="fill:var(--line)"/><text x="310.6" y="61" style="fill:var(--ink);font-family:var(--mono)" font-size="11">.28</text><text x="142" y="83" text-anchor="end" style="fill:var(--ink)">2025 run value</text><rect x="150" y="72" width="122.2" height="14" rx="2" style="fill:var(--line)"/><text x="277.2" y="83" style="fill:var(--ink);font-family:var(--mono)" font-size="11">.22</text></svg><figcaption>2025 grade vs 2026 run value per 100, 896 pitchers</figcaption></figure>
         <dl><dt>Limits</dt><dd>The weights were set by hand and checked afterward. They aren't fitted.</dd></dl>
       </article>
 
@@ -245,6 +259,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
             <tr><td>Baseline: last year's xwOBA, held out</td><td class="n">0.20</td><td class="n">0.27</td></tr>
           </tbody>
         </table></div>
+        <figure class="mini" aria-label="5-fold CV, 2025 → 2026: correlation with next-season xwOBA"><svg viewBox="0 0 440 94" width="100%" role="img" font-family="IBM Plex Sans, sans-serif" font-size="12"><text x="142" y="17" text-anchor="end" style="fill:var(--ink)">Pitchers, model</text><rect x="150" y="6" width="166.7" height="14" rx="2" style="fill:var(--accent)"/><text x="321.7" y="17" style="fill:var(--ink);font-family:var(--mono)" font-size="11">.40</text><text x="142" y="39" text-anchor="end" style="fill:var(--ink)">Pitchers, last xwOBA</text><rect x="150" y="28" width="133.3" height="14" rx="2" style="fill:var(--line)"/><text x="288.3" y="39" style="fill:var(--ink);font-family:var(--mono)" font-size="11">.32</text><text x="142" y="61" text-anchor="end" style="fill:var(--ink)">Hitters, model</text><rect x="150" y="50" width="204.2" height="14" rx="2" style="fill:var(--accent)"/><text x="359.2" y="61" style="fill:var(--ink);font-family:var(--mono)" font-size="11">.49</text><text x="142" y="83" text-anchor="end" style="fill:var(--ink)">Hitters, last xwOBA</text><rect x="150" y="72" width="183.3" height="14" rx="2" style="fill:var(--line)"/><text x="338.3" y="83" style="fill:var(--ink);font-family:var(--mono)" font-size="11">.44</text></svg><figcaption>5-fold CV, 2025 → 2026: correlation with next-season xwOBA</figcaption></figure>
         <dl><dt>Limits</dt><dd>College samples are small. Adding the 2024 season is the biggest remaining gain.</dd></dl>
       </article>
 
@@ -296,17 +311,46 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
     </div>
   </section>
 
+  <section aria-labelledby="cases-h">
+    <div class="sec-head">
+      <h2 id="cases-h">Case studies</h2>
+      <p>Longer write-ups on how the models get used and tested.</p>
+    </div>
+    <div class="cases">
+      <a class="case" href="case-studies/model-audit.html"><div class="eyebrow">Validation</div><h3>Auditing my own tools</h3><p>I tested 13 site features against what happened next. The suggested pitch mix delivered 14–18% of its claimed gain, and Draft % shown at 66% meant 23%. What I found and what I changed.</p><span class="go">Read the case study →</span></a>
+      <a class="case" href="case-studies/pitch-design.html"><div class="eyebrow">Player development</div><h3>Walking through a Pitch Design report</h3><p>How a coach and pitcher read the one-page report, how its suggestions are made, and how well they held up when pitchers changed their pitches.</p><span class="go">Read the walkthrough →</span></a>
+      <a class="case" href="research/"><div class="eyebrow">Research</div><h3>What college TrackMan data can and can't tell you</h3><p>Five studies: what carries from college to pro, when college stats stabilize, park calibration, times through the order and conference strength.</p><span class="go">Read the studies →</span></a>
+    </div>
+  </section>
+
   <section aria-labelledby="research-h">
     <div class="sec-head">
       <h2 id="research-h">Research</h2>
-      <p>Five studies on 4.2 million D1 pitches and 1.6 million 2026 pro pitches. The full write-up has every method and table.</p>
+      <p>Five studies on 4.2 million D1 pitches and 1.6 million 2026 pro pitches. <a href="research/">The full write-up</a> has every method, chart and table.</p>
     </div>
     <div class="research" id="research-list">
-      <div class="note"><h3>College to pro: what carries over</h3><p>I matched 147 pitchers and 164 hitters to their 2026 pro seasons. Pitch traits carry over (release height r = 0.80, fastball IVB 0.77, velo 0.65), and so do hitter EV90 (0.70), whiff% (0.57) and chase% (0.52). College wOBA and xwOBA barely do (0.12, 0.14).</p></div>
-      <div class="note"><h3>When college stats become real</h3><p>D1 stats settle faster than MLB stats because the talent spread is wider. Hitter xwOBA is half signal at 123 PA (MLB 245), and pitcher CSW% at 219 pitches (MLB 507). Stuff+ needs only a handful of pitches.</p></div>
-      <div class="note"><h3>TrackMan unit calibration by park</h3><p>D1 parks disagree 3 times more than MLB parks on exit velo (1 SD = 1.4 mph vs 0.47) and 4 times more on extension. The biases repeat year to year (Stuff+ r = 0.67), so they can be corrected. Altitude parks show real physics.</p></div>
-      <div class="note"><h3>Times through the order in college</h3><p>On 512,700 PA, D1 starters decline steadily (+1.5 xwOBA points per batter) with no cliff at the second time through. Each 1 mph of lost fastball velo costs about 19 points, nearly matching MLB (22).</p></div>
-      <div class="note"><h3>Conference translation factors</h3><p>A hitter + pitcher + conference model puts 40 xwOBA points between the SEC and Patriot League schedules. It lowers the error when predicting transfers (hitter K% 0.061 → 0.057, pitcher xwOBA 0.054 → 0.050).</p></div>
+      <div class="note"><h3><a href="research/#college-to-pro">College to pro: what carries over</a></h3><p>I matched 147 pitchers and 164 hitters to their 2026 pro seasons. Pitch traits carry over (release height r = 0.80, fastball IVB 0.77, velo 0.65), and so do hitter EV90 (0.70), whiff% (0.57) and chase% (0.52). College wOBA and xwOBA barely do (0.12, 0.14).</p></div>
+      <div class="note"><h3><a href="research/#stabilization">When college stats become real</a></h3><p>D1 stats settle faster than MLB stats because the talent spread is wider. Hitter xwOBA is half signal at 123 PA (MLB 245), and pitcher CSW% at 219 pitches (MLB 507). Stuff+ needs only a handful of pitches.</p></div>
+      <div class="note"><h3><a href="research/#park-calibration">TrackMan unit calibration by park</a></h3><p>D1 parks disagree 3 times more than MLB parks on exit velo (1 SD = 1.4 mph vs 0.47) and 4 times more on extension. The biases repeat year to year (Stuff+ r = 0.67), so they can be corrected. Altitude parks show real physics.</p></div>
+      <div class="note"><h3><a href="research/#times-through-order">Times through the order in college</a></h3><p>On 512,700 PA, D1 starters decline steadily (+1.5 xwOBA points per batter) with no cliff at the second time through. Each 1 mph of lost fastball velo costs about 19 points, nearly matching MLB (22).</p></div>
+      <div class="note"><h3><a href="research/#conference">Conference translation factors</a></h3><p>A hitter + pitcher + conference model puts 40 xwOBA points between the SEC and Patriot League schedules. It lowers the error when predicting transfers (hitter K% 0.061 → 0.057, pitcher xwOBA 0.054 → 0.050).</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="about-h" id="about">
+    <div class="sec-head"><h2 id="about-h">About</h2></div>
+    <div class="about">
+      <div>
+        <p>I run TrackMan and Hawk-Eye for the Los Angeles Dodgers at their Arizona complex. Before that I spent four years as Director of Player Analytics for Grand Canyon University baseball, leading a six-person team and building the models and postgame reports our pitching coach used for pitch design and game planning.</p>
+        <p>I'm looking for a baseball analytics or player development role where I can build and test models and put them in front of coaches and players.</p>
+      </div>
+      <div class="contact">
+        <a href="mailto:jasonhoffmann2021@gmail.com">jasonhoffmann2021@gmail.com</a>
+        <a href="https://www.linkedin.com/in/jason-hoffmann-90088b235/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Jhoffey" target="_blank" rel="noopener">GitHub</a>
+        <a href="assets/Hoffmann_WorkPortfolio_2026.pdf">Work portfolio (PDF, 8 pages)</a>
+        <span class="eyebrow" style="margin-top:6px">Goodyear, AZ · open to relocation</span>
+      </div>
     </div>
   </section>
 

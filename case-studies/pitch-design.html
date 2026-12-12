@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How a one-page Pitch Design report is read, how its suggestions are made, and how well they held up when pitchers changed.">
+<title>Pitch Design walkthrough · Jason Hoffmann</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../">← Jason Hoffmann · portfolio</a>
+    <nav><a href="../research/">Research</a><a href="../case-studies/model-audit.html">Model audit</a><a href="../case-studies/pitch-design.html">Pitch design walkthrough</a><a href="../#about">Contact</a></nav></div>
+  <main class="article">
+
+<div class="eyebrow"><span class="seam"></span>Case study · player development</div>
+<h1>Walking through a Pitch Design report</h1>
+<p class="lede">Every D1 pitcher with enough tracked pitches gets a one-page Pitch Design report (3,338 of them). This walkthrough shows how a coach and pitcher would read one, how the suggestions are made, and how well they held up when pitchers actually changed.</p>
+<figure><img src="pitch_design_report_sample.png" alt="Sample Pitch Design report: movement plot, arsenal table with percentiles, whiff locations and two development priorities"><figcaption>Sample report on test data, so names and teams are placeholders.</figcaption></figure>
+
+<h2>Reading it in two minutes</h2>
+<ol>
+<li><b>Movement (left).</b> Each colored dot is one of his pitches; the grey cloud is every D1 pitch from his arm slot. A diamond shows a suggested shape. Here the fastball diamond sits above the red cluster: the model wants more ride.</li>
+<li><b>Arsenal table.</b> Each cell is colored by his percentile among D1 pitchers with the same pitch and hand. This pitcher's sweeper is his best pitch (111 Stuff+); his cutter and fastball are below average by shape.</li>
+<li><b>Where he gets whiffs.</b> Swings only, catcher's view, split by batter side. It answers where to throw each pitch, not just what it looks like.</li>
+<li><b>Development priorities.</b> At most two changes, each with the expected Stuff+ gain and three comps: pitchers at his slot who already throw that shape, so the coach can pull their video.</li>
+</ol>
+
+<h2>How the suggestions are made</h2>
+<ul>
+<li>Each candidate change re-runs his real pitches through Stuff+ with the new velo or movement, so the gain is specific to his release and his other pitches.</li>
+<li>Only shapes that D1 pitchers with his arm slot actually throw are allowed. A sidearmer is never told to add 20 inches of ride.</li>
+<li>Gains are scaled to what similar changes delivered in real pitchers (see below), and best shapes at the edge of the search range are shown as ceilings.</li>
+</ul>
+
+<h2>Did the suggestions come true?</h2>
+<p>I used the 2025 → 2026 offseason as a test, since many pitchers changed their pitches on their own.</p>
+<ul>
+<li><b>Shape → Stuff+.</b> On 3,193 pitches whose shape changed, the predicted Stuff+ change matched the actual one at r = .68 (error 2.4 points; .73 and 1.7 for clean cases with stable release and spin). Big gains came true at about two thirds.</li>
+<li><b>Stuff+ → results.</b> Each +10 Stuff+ from a shape change came with +5.8 points of whiff% the next season. The run-value effect points the right way but is noisy over one season.</li>
+<li><b>Add a pitch.</b> I checked 795 add-a-pitch suggestions against pitches those pitchers had actually thrown the year before. The model's starting estimate matched their real Stuff+ at r = .53 (.70 at their actual shape), and the pitch they really threw ranked first among their candidates 39% of the time.</li>
+<li><b>Location targets.</b> Pitchers whose 2025 locations already sat toward the 2026 target got more whiffs.</li>
+</ul>
+<div class="chart"><div class="t">Whiff% difference, in percentage points, for pitches whose locations already sat toward or away from the report's target</div><div class="s">1,175 pitches with 40+ in both seasons</div><svg viewBox="0 0 640 94" width="100%" role="img" font-family="IBM Plex Sans, sans-serif" font-size="12"><line class="grid" x1="220.0" x2="220.0" y1="2" y2="74"/><text class="mute" x="220.0" y="88" text-anchor="middle" font-size="11">-6</text><line class="grid" x1="283.3" x2="283.3" y1="2" y2="74"/><text class="mute" x="283.3" y="88" text-anchor="middle" font-size="11">-4</text><line class="grid" x1="346.7" x2="346.7" y1="2" y2="74"/><text class="mute" x="346.7" y="88" text-anchor="middle" font-size="11">-2</text><line class="grid" x1="410.0" x2="410.0" y1="2" y2="74"/><text class="mute" x="410.0" y="88" text-anchor="middle" font-size="11">+0</text><line class="grid" x1="473.3" x2="473.3" y1="2" y2="74"/><text class="mute" x="473.3" y="88" text-anchor="middle" font-size="11">+2</text><line class="grid" x1="536.7" x2="536.7" y1="2" y2="74"/><text class="mute" x="536.7" y="88" text-anchor="middle" font-size="11">+4</text><line class="grid" x1="600.0" x2="600.0" y1="2" y2="74"/><text class="mute" x="600.0" y="88" text-anchor="middle" font-size="11">+6</text><text x="210" y="23" text-anchor="end">Sat well toward the target</text><rect x="410.0" y="10" width="129.8" height="20" rx="2" fill="#1f5e45"/><text x="545.8" y="23" font-weight="600" text-anchor="start">+4.1</text><text x="210" y="57" text-anchor="end">Sat well away from the target</text><rect x="258.0" y="44" width="152.0" height="20" rx="2" fill="#b4332a"/><text x="252.0" y="57" font-weight="600" text-anchor="end">-4.8</text><line x1="410.0" x2="410.0" y1="2" y2="74" stroke="currentColor" stroke-width="1.2"/></svg></div>
+
+<h2>How I'd use it with a pitcher</h2>
+<ol>
+<li>Before the bullpen: pick one priority, never both, and pull video of the comps.</li>
+<li>In the bullpen: chase the shape with TrackMan or Rapsodo on, using the report's target velo and break as the goal.</li>
+<li>After: re-run the report on the bullpen pitches. If the shape moved but Stuff+ didn't, drop it.</li>
+</ol>
+
+<h2>Limits</h2>
+<ul>
+<li>It grades the pitch shape, not deception, command or how it plays off his delivery.</li>
+<li>Location targets add whiffs but showed no run-value effect over one season.</li>
+<li>College TrackMan units differ by park, so a pitcher's numbers can shift a little with where he pitched. See the <a href="../research/#park-calibration">park calibration study</a>.</li>
+</ul>
+
+  </main>
+  <footer>Jason Hoffmann · <a href="mailto:jasonhoffmann2021@gmail.com">jasonhoffmann2021@gmail.com</a> · <a href="https://www.linkedin.com/in/jason-hoffmann-90088b235/">LinkedIn</a> · <a href="https://github.com/Jhoffey">GitHub</a></footer>
+</div>
+</body>
+</html>
