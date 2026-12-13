@@ -87,6 +87,20 @@ td.n { font-family: var(--mono); text-align: right; white-space: nowrap; }
 .about p { margin: 0 0 8px; }
 .contact { display:grid; gap: 6px; font-family: var(--mono); font-size: .85rem; }
 .note a.more { font-family: var(--mono); font-size: .8rem; }
+.hero { grid-template-columns: auto 1fr; gap: 26px; align-items: start; }
+.hero .hero-body { display: grid; gap: 12px; min-width: 0; }
+.headshot { width: 148px; height: 148px; border-radius: 50%; object-fit: cover; border: 4px solid var(--surface); outline: 3px solid var(--accent); margin-top: 8px; }
+.hero .role { font-family: var(--mono); font-size: .85rem; color: var(--ink); }
+.hero .seeking { color: var(--ink); background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 8px 12px; max-width: none; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { font-family: var(--mono); font-size: .82rem; text-decoration: none; padding: 7px 14px; border: 1px solid var(--accent); color: var(--accent); background: var(--surface); }
+.btn.primary { background: var(--accent); color: var(--surface); }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .shot:first-child { grid-column: 1 / -1; } @media (max-width: 760px) { .shots { grid-template-columns: 1fr; } }
+.shot { margin: 0; background: var(--surface); border: 1px solid var(--line); display: grid; align-content: start; }
+.shot img { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--line); }
+.shot figcaption { padding: 10px 12px; font-size: .88rem; color: var(--muted); }
+.shot figcaption b { color: var(--ink); }
+@media (max-width: 620px) { .hero { grid-template-columns: 1fr; } .headshot { width: 112px; height: 112px; } }
 footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 16px; }
 @media (max-width: 520px) { dl { grid-template-columns: 1fr; gap: 2px; } dd { margin-bottom: 6px; } }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
@@ -95,18 +109,40 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
 <body>
 
 <div class="wrap">
-  <header class="mast">
-    <div class="eyebrow"><span class="seam"></span>Baseball analytics portfolio</div>
-    <h1>Jason Hoffmann</h1>
-    <p>I build pitch-level models and the websites that put them in front of coaches. I took one season of D1 TrackMan data and grew it into public sites covering D1, Single-A, Triple-A, the Arizona Fall League and MLB. Each model is tested on data it never saw, and the model cards below show how well it holds up.</p>
-    <div class="facts">
-      <span><b>10.7M</b> pitches modeled</span>
-      <span><b>5</b> sites, D1 to MLB</span>
-      <span><b>3</b> college seasons (2023, 2025, 2026)</span>
-      <span>R · Python · SQL · XGBoost · Shiny</span>
+  <header class="mast hero">
+    <img class="headshot" src="assets/img/headshot.jpg" alt="Jason Hoffmann" width="148" height="148">
+    <div class="hero-body">
+      <div class="eyebrow"><span class="seam"></span>Baseball analytics portfolio</div>
+      <h1>Jason Hoffmann</h1>
+      <p class="role">TrackMan Operator, Los Angeles Dodgers · Goodyear, AZ</p>
+      <p class="seeking"><b>Looking for:</b> baseball analytics, player development, R&amp;D and baseball technology roles. Open to relocation.</p>
+      <p>I build pitch-level models and the websites that put them in front of coaches. I took one season of D1 TrackMan data and grew it into public sites covering D1, Single-A, Triple-A, the Arizona Fall League and MLB. Each model is tested on data it never saw, and the model cards below show how well it holds up.</p>
+      <div class="facts">
+        <span><b>10.7M</b> pitches modeled</span>
+        <span><b>5</b> sites, D1 to MLB</span>
+        <span><b>3</b> college seasons (2023, 2025, 2026)</span>
+        <span>R · Python · SQL · XGBoost · Shiny</span>
+      </div>
+      <div class="btns">
+        <a class="btn primary" href="mailto:jasonhoffmann2021@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/jason-hoffmann-90088b235/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="assets/Hoffmann_WorkPortfolio_2026.pdf">Portfolio PDF</a>
+        <a class="btn" href="https://github.com/Jhoffey/diamond-lab-public" target="_blank" rel="noopener">Code</a>
+      </div>
     </div>
-    <div class="facts"><a href="#cases-h">Case studies</a><a href="research/">Research</a><a href="#about">About &amp; contact</a><a href="assets/Hoffmann_WorkPortfolio_2026.pdf">Portfolio PDF</a></div>
   </header>
+
+  <section aria-labelledby="tools-h">
+    <div class="sec-head">
+      <h2 id="tools-h">The tools in action</h2>
+      <p>Screenshots from the live D1 Dashboard. Every D1 pitcher with TrackMan data gets these pages.</p>
+    </div>
+    <div class="shots">
+      <figure class="shot"><a href="https://d1dashboard.duckdns.org" target="_blank" rel="noopener"><img src="assets/img/d1_player.jpg" alt="D1 Dashboard player page: season line, Stuff+, MLB Stuff+, Whiff+, Location+ and Pitching+ tiles, and notable numbers" loading="lazy" width="1417" height="433"></a><figcaption><b>Player page.</b> Run prevention next to every model grade, park-adjusted, with notable numbers ranked against his conference.</figcaption></figure>
+      <figure class="shot"><a href="https://d1dashboard.duckdns.org" target="_blank" rel="noopener"><img src="assets/img/d1_pitchdesign.jpg" alt="Pitch Design view: movement plot with current and suggested shapes, and development priorities with expected Stuff+ gains and comps" loading="lazy" width="1420" height="485"></a><figcaption><b>Pitch Design.</b> Suggested shape changes with expected Stuff+ gains, scaled to what real changes delivered, and comps at his arm slot. <a href="case-studies/pitch-design.html">How it works</a></figcaption></figure>
+      <figure class="shot"><a href="https://d1dashboard.duckdns.org" target="_blank" rel="noopener"><img src="assets/img/d1_pitchlab.jpg" alt="Pitch Lab suggested mix against left- and right-handed hitters, current vs suggested usage" loading="lazy" width="1420" height="440"></a><figcaption><b>Pitch Lab mix.</b> Current vs suggested usage by batter side, with the expected gain scaled to what came true the next season. <a href="case-studies/model-audit.html">Why it's scaled</a></figcaption></figure>
+    </div>
+  </section>
 
   <section aria-labelledby="sites-h">
     <div class="sec-head">
