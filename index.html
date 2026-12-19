@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Jason Hoffmann: baseball analytics portfolio. Five sites from D1 to MLB, validated model cards and research.">
 <title>Jason Hoffmann Baseball Analytics</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jason Hoffmann Baseball Analytics">
+<meta property="og:title" content="Jason Hoffmann Baseball Analytics">
+<meta property="og:description" content="Jason Hoffmann: baseball analytics portfolio. Five sites from D1 to MLB, validated model cards and research.">
+<meta property="og:url" content="https://jhoffey.github.io/">
+<meta property="og:image" content="https://jhoffey.github.io/assets/img/d1_player.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/jpeg" href="assets/img/headshot.jpg">
+<link rel="apple-touch-icon" href="assets/img/headshot.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -363,7 +372,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
   <section aria-labelledby="research-h">
     <div class="sec-head">
       <h2 id="research-h">Research</h2>
-      <p>Five studies on 4.2 million D1 pitches and 1.6 million 2026 pro pitches. <a href="research/">The full write-up</a> has every method, chart and table.</p>
+      <p>Six studies: five on 4.2 million D1 pitches and 1.6 million 2026 pro pitches (<a href="research/">the full write-up</a> has every method, chart and table), and one on MLB bat tracking.</p>
     </div>
     <div class="research" id="research-list">
       <div class="note"><h3><a href="research/#college-to-pro">College to pro: what carries over</a></h3><p>I matched 147 pitchers and 164 hitters to their 2026 pro seasons. Pitch traits carry over (release height r = 0.80, fastball IVB 0.77, velo 0.65), and so do hitter EV90 (0.70), whiff% (0.57) and chase% (0.52). College wOBA and xwOBA barely do (0.12, 0.14).</p></div>
@@ -371,6 +380,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
       <div class="note"><h3><a href="research/#park-calibration">TrackMan unit calibration by park</a></h3><p>D1 parks disagree 3 times more than MLB parks on exit velo (1 SD = 1.4 mph vs 0.47) and 4 times more on extension. The biases repeat year to year (Stuff+ r = 0.67), so they can be corrected. Altitude parks show real physics.</p></div>
       <div class="note"><h3><a href="research/#times-through-order">Times through the order in college</a></h3><p>On 512,700 PA, D1 starters decline steadily (+1.5 xwOBA points per batter) with no cliff at the second time through. Each 1 mph of lost fastball velo costs about 19 points, nearly matching MLB (22).</p></div>
       <div class="note"><h3><a href="research/#conference">Conference translation factors</a></h3><p>A hitter + pitcher + conference model puts 40 xwOBA points between the SEC and Patriot League schedules. It lowers the error when predicting transfers (hitter K% 0.061 → 0.057, pitcher xwOBA 0.054 → 0.050).</p></div>
+      <div class="note"><h3><a href="research/swing-types/">Swing types from MLB bat tracking</a></h3><p>Four swing types for 721 MLB hitters (2024–2026). 75% keep their type the next season against 25% by chance, but the label adds at most 0.004 R² to a projection; the six raw swing measures add up to 0.049.</p></div>
     </div>
   </section>
 

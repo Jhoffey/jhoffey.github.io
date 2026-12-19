@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Five studies on D1 and pro pitch-tracking data: college-to-pro carryover, stabilization, park calibration, times through the order and conference strength.">
 <title>Research · Jason Hoffmann</title>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Jason Hoffmann Baseball Analytics">
+<meta property="og:title" content="Research · Jason Hoffmann">
+<meta property="og:description" content="Five studies on D1 and pro pitch-tracking data: college-to-pro carryover, stabilization, park calibration, times through the order and conference strength.">
+<meta property="og:url" content="https://jhoffey.github.io/research/">
+<meta property="og:image" content="https://jhoffey.github.io/research/img/college_to_pro.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/jpeg" href="../assets/img/headshot.jpg">
+<link rel="apple-touch-icon" href="../assets/img/headshot.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
@@ -12,7 +21,7 @@
 <body>
 <div class="wrap">
   <div class="top"><a href="../">← Jason Hoffmann · portfolio</a>
-    <nav><a href="../research/">Research</a><a href="../case-studies/model-audit.html">Model audit</a><a href="../case-studies/pitch-design.html">Pitch design walkthrough</a><a href="../#about">Contact</a></nav></div>
+    <nav><a href="../research/">Research</a><a href="../research/swing-types/">Swing types</a><a href="../case-studies/model-audit.html">Model audit</a><a href="../case-studies/pitch-design.html">Pitch design walkthrough</a><a href="../#about">Contact</a></nav></div>
   <main class="article">
 
 <div class="eyebrow"><span class="seam"></span>Research · November 2026</div>
@@ -23,7 +32,8 @@
 <li><a href="#stabilization">When college stats become real</a></li>
 <li><a href="#park-calibration">TrackMan unit calibration by park</a></li>
 <li><a href="#times-through-order">Times through the order in college</a></li>
-<li><a href="#conference">Conference translation factors</a></li></ol></div>
+<li><a href="#conference">Conference translation factors</a></li></ol>
+<p>Also: <a href="swing-types/">Swing types from MLB bat tracking</a>, a separate study that groups 721 MLB hitters by swing with Statcast bat tracking.</p></div>
 <h2 id="summary">Summary</h2>
 <p>These five studies use 4.2 million D1 TrackMan pitches and 1.6
 million 2026 pro pitches (MLB, Triple-A and Single-A Florida State
@@ -128,7 +138,7 @@ look doubtful, so expect a small share of false matches.</p></li>
 2026 pro line, with at least 60 PA (or batters faced) at both levels:
 147 pitchers and 164 hitters.</p></li>
 </ul>
-<p><img src="img/college_to_pro.png" /></p>
+<p><img src="img/college_to_pro.png" alt="Two bar charts of the correlation between a player&#x27;s last D1 season and his 2026 pro season. Pitchers (147): physical traits carry over (release height 0.80, fastball IVB 0.77, extension 0.75, fastball spin 0.69, fastball velo 0.65), results barely do (K% 0.18, CSW% 0.16, xwOBA 0.04). Hitters (164): EV90 0.70, average exit velo 0.58, whiff% 0.57 and chase% 0.52 carry over; xwOBA 0.14 and wOBA 0.12 do not." /></p>
 <p><em>Correlation of each stat between a player's last D1 season and
 his 2026 pro season. Pro samples are small (60+ PA), so every value
 understates the true carry-over.</em></p>
@@ -278,7 +288,7 @@ half noise (r = 0.5), fitted from r = n / (n + M). Opportunities are PA
 for rate stats, balls in play for contact stats, swings for whiff and
 contact, out-of-zone pitches for chase, and pitches for Stuff+ and
 CSW%.</p>
-<p><img src="img/stabilization.png" /></p>
+<p><img src="img/stabilization.png" alt="Paired bar chart of the sample each stat needs before it is half signal, D1 against MLB. D1 bars are shorter for most stats: hitter xwOBA 123 PA in D1 against 245 in MLB, pitcher CSW% 219 pitches against 507. Hitter K%, whiff% and average exit velo settle within about 50 opportunities at both levels." /></p>
 <p><em>Sample needed before half of a stat's spread is real skill.
 Shorter bars mean the stat settles faster.</em></p>
 <table style="width:98%;">
@@ -469,7 +479,7 @@ pitcher (or hitter) + park, with the park effect pulled toward zero by 8
 games. Pitchers who appear in many parks separate the unit from the
 player. The same model ran on MLB and Triple-A as a benchmark. Each
 season was fit separately to test whether the effects repeat.</p>
-<p><img src="img/park_units.png" /></p>
+<p><img src="img/park_units.png" alt="Paired bar chart of how much TrackMan readings differ by park (1 SD of park effects), 2026 D1 parks against MLB parks. Exit velo 1.40 mph in D1 against 0.47 in MLB, extension 0.17 ft against 0.05, fastball velo 0.28 mph against 0.15. Fastball IVB (0.80 against 0.77 in) and Stuff+ (0.97 against 1.06 points) are similar." /></p>
 <p><em>How much parks differ (1 standard deviation of the park effects).
 D1 2026 has 234 parks with 40+ pitcher-games; MLB has 30.</em></p>
 <table style="width:98%;">
@@ -588,7 +598,7 @@ fastball velo vs. the pitcher's first 15 fastballs, which separates
 fatigue from familiarity. Standard errors are clustered by game. The
 approach follows Brill, Deshpande and Wyner's Bayesian analysis of the
 MLB penalty.</p>
-<p><img src="img/times_through_order.png" /></p>
+<p><img src="img/times_through_order.png" alt="Line chart of adjusted xwOBA by batter faced (1 to 27), relative to the leadoff hitter, for D1 starters 2023-26 and MLB starters 2026. The D1 line climbs steadily to about 20 to 30 points above batter 1 by the third time through, with no jump at the start of the second or third time; the MLB line is noisier and mostly lower." /></p>
 <p><em>Adjusted xwOBA by batter faced, compared with the leadoff hitter.
 Dashed lines mark the start of each time through the order.</em></p>
 <table style="width:98%;">
@@ -678,7 +688,7 @@ Study 2 (270 PA for xwOBA, 60 for K%, 140 for BB%). Conference effects
 are left nearly unshrunk. Non-conference games link the conferences:
 about half of all PA cross conferences. A conference's schedule
 toughness is the average pitching (or hitting) its players face.</p>
-<p><img src="img/conference_ladder.png" /></p>
+<p><img src="img/conference_ladder.png" alt="Bar chart of 2026 schedule toughness by conference in xwOBA points against the average conference, one bar for the pitching hitters face and one for the hitting pitchers face. The SEC, ACC, Big Ten and Big 12 face the toughest schedules; the MAAC and Patriot League face the easiest, about 40 points of xwOBA below the SEC for hitters." /></p>
 <p><em>Schedule toughness by conference, 2026, compared with the average
 conference. Conferences with fewer than 3,000 tracked PA are left
 out.</em></p>
