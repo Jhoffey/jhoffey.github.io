@@ -144,3 +144,12 @@ html { scroll-padding-top: 84px; }
 .plan summary { cursor: pointer; font-family: var(--mono); font-size: .82rem; color: var(--accent); }
 .plan dl { margin-top: 12px; }
 .about h3 { margin: 14px 0 6px; }
+
+/* project pages */
+.sec-head .lead { font-size: 1.15rem; }
+.sec-head .tags, .sec-head .btns { margin: 8px 0 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; }
+.tour { display: grid; gap: 8px; margin-bottom: 26px; min-width: 0; }
+.tour p { margin: 0; max-width: 70ch; }
+.tour img, .video { width: 100%; height: auto; display: block; border: 1px solid var(--line); background: #fff; margin-top: 6px; }
+.steps, .learn { margin: 0; padding-left: 22px; display: grid; gap: 12px; max-width: 74ch; }

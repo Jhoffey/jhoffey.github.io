@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How the D1 Dashboard works: a public college baseball site built on 4.2 million TrackMan pitches, from raw files to pitch models to the pages a coach uses.">
+<title>D1 Dashboard · Jason Hoffmann</title>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Jason Hoffmann Baseball Analytics">
+<meta property="og:title" content="D1 Dashboard · Jason Hoffmann">
+<meta property="og:description" content="How the D1 Dashboard works: a public college baseball site built on 4.2 million TrackMan pitches, from raw files to pitch models to the pages a coach uses.">
+<meta property="og:url" content="https://jhoffey.github.io/projects/d1-dashboard/">
+<meta property="og:image" content="https://jhoffey.github.io/assets/img/d1_player.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/jpeg" href="../../assets/img/headshot.jpg">
+<link rel="apple-touch-icon" href="../../assets/img/headshot.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <div class="top"><a href="../../">← Jason Hoffmann · portfolio</a>
+    <nav aria-label="Main"><a href="../../#projects">Projects</a><a href="../../models/">Models</a><a href="../../research/">Research</a><a href="../../#about">About</a><a href="../../assets/Hoffmann_Resume.pdf">Resume</a></nav></div>
+  <main id="main" class="wrap" style="width:100%">
+  <header class="sec-head">
+    <h1>D1 Dashboard</h1>
+    <p class="lead">A public website that turns college TrackMan data into pages a coach, scout or player can use. I built the data pipeline, the pitch models and the site.</p>
+    <ul class="tags"><li class="tag">R</li><li class="tag">Shiny</li><li class="tag">XGBoost</li><li class="tag">TrackMan</li><li class="tag">Linux server</li></ul>
+    <div class="btns"><a class="btn primary" href="https://d1dashboard.duckdns.org" target="_blank" rel="noopener">Open the live site</a><a class="btn" href="../../models/">See the model cards</a></div>
+  </header>
+
+  <!-- VIDEO TOUR: when it is recorded, put this here:
+  <video class="video" controls preload="none" poster="img/tour_poster.jpg"><source src="img/tour.mp4" type="video/mp4"></video> -->
+
+  <dl class="results">
+    <div><dt>D1 pitches from 2023, 2025 and 2026</dt><dd>4.2M</dd></div>
+    <div><dt>one-page Pitch Design reports for pitchers</dt><dd>3,338</dd></div>
+    <div><dt>D1-to-D1 transfers found for 2027, as of late December</dt><dd>1,193</dd></div>
+  </dl>
+
+  <section aria-labelledby="why-h">
+    <div class="sec-head"><h2 id="why-h">Why I built it</h2>
+    <p>Baseball Savant made it easy to look up any MLB player. This site does the same for college players: a coach can open one link and see what a pitcher throws, how good each pitch is, and what he could work on next.</p></div>
+  </section>
+
+  <section aria-labelledby="tour-h">
+    <div class="sec-head"><h2 id="tour-h">A tour of the site</h2><p>Tap a screenshot to see it full size.</p></div>
+    <article class="tour">
+      <h3>Player pages</h3>
+      <p>Every pitcher and hitter with TrackMan data gets one shareable page. Results sit next to the model grades, so you can see when a high runs-allowed rate hides good stuff.</p>
+      <a href="../../assets/img/d1_player.jpg" title="Open the full-size screenshot"><img src="../../assets/img/d1_player.jpg" alt="Player page for a Grand Canyon pitcher with his season line, model grades and notable numbers" width="1417" height="433" loading="lazy"></a>
+    </article>
+    <article class="tour">
+      <h3>Pitch Design</h3>
+      <p>It suggests realistic changes to a pitch, the Stuff+ gain to expect, and pitchers with a similar arm slot who already throw it. Expected gains are scaled down to what real changes delivered. <a href="../../case-studies/pitch-design.html">Walk through a report</a></p>
+      <a href="../../assets/img/d1_pitchdesign.jpg" title="Open the full-size screenshot"><img src="../../assets/img/d1_pitchdesign.jpg" alt="Pitch Design view: movement plot with current and suggested shapes, and three development priorities with expected Stuff+ gains" width="1420" height="485" loading="lazy"></a>
+    </article>
+    <article class="tour">
+      <h3>Pitch Lab</h3>
+      <p>It compares how often a pitcher throws each pitch with a suggested mix, by batter side. My own test showed the first version promised too much, so it now shows about 16% of the raw gain. <a href="../../case-studies/model-audit.html">Read the audit</a></p>
+      <a href="../../assets/img/d1_pitchlab.jpg" title="Open the full-size screenshot"><img src="../../assets/img/d1_pitchlab.jpg" alt="Pitch Lab: current and suggested pitch usage against left- and right-handed hitters" width="1420" height="440" loading="lazy"></a>
+    </article>
+    <article class="tour">
+      <h3>Projections and top players</h3>
+      <p>Next-season projections for hitters and pitchers, ranked by position. They account for the school a player is moving to and the strength of the schedule he is expected to face.</p>
+      <a href="img/top_players.jpg" title="Open the full-size screenshot"><img src="img/top_players.jpg" alt="Top Players: projected AVG, OBP and SLG for the top 10 catchers, first basemen and second basemen" width="1260" height="618" loading="lazy"></a>
+    </article>
+    <article class="tour">
+      <h3>Transfer portal</h3>
+      <p>Who each team gained, lost and returns, built by comparing last season with the 2027 rosters schools have posted.</p>
+      <a href="img/transfer_portal.jpg" title="Open the full-size screenshot"><img src="img/transfer_portal.jpg" alt="Transfer Portal table of players changing D1 schools, with projected 2027 grade and 2026 stats" width="1600" height="841" loading="lazy"></a>
+    </article>
+    <article class="tour">
+      <h3>Standings and RPI</h3>
+      <p>Conference standings, RPI and team sheets. These use official scores for every D1 game, not only the games TrackMan covered.</p>
+      <a href="img/team_sheet.jpg" title="Open the full-size screenshot"><img src="img/team_sheet.jpg" alt="2026 team sheet for Arkansas with RPI, strength of schedule and record by quadrant" width="1352" height="605" loading="lazy"></a>
+    </article>
+  </section>
+
+  <section aria-labelledby="how-h">
+    <div class="sec-head"><h2 id="how-h">How it works</h2></div>
+    <ol class="steps">
+      <li><b>Collect.</b> Scripts pull TrackMan files, rosters, box scores and official results, then remove duplicate pitches and fix clear tagging mistakes.</li>
+      <li><b>Model.</b> XGBoost models grade each tracked pitch for stuff and whiffs, and each swing decision. Players are graded by models that never saw them.</li>
+      <li><b>Check.</b> The player-page build stops if a number fails its sanity checks, and the automatic deploy refuses a new data file if model columns are missing. The code has more than 200 automated tests.</li>
+      <li><b>Serve.</b> The heavy math is done ahead of time, so opening a player page only looks up finished rows. The site runs on a Linux cloud server.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="learn-h">
+    <div class="sec-head"><h2 id="learn-h">What I learned</h2></div>
+    <ul class="learn">
+      <li><b>A model can be right and still be shown wrong.</b> When I tested 13 features against later results, nine claimed too much. Most of the fixes were to the words and numbers around the model.</li>
+      <li><b>Leaving things out matters.</b> The site covers TrackMan-tracked games only, so totals can be lower than official box scores. It says so instead of guessing.</li>
+      <li><b>Parks measure differently.</b> D1 parks disagree about 3 times as much as MLB parks on exit velocity. <a href="../../research/#park-calibration">See the study</a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <div class="sec-head"><h2 id="next-h">What's next</h2>
+    <p>The 2027 season starts in February, and new games will be added through it. The same pipeline also runs my MLB, Triple-A, Single-A and Fall League sites.</p></div>
+    <div class="btns"><a class="btn primary" href="https://d1dashboard.duckdns.org" target="_blank" rel="noopener">Open the live site</a><a class="btn" href="../../#projects">More projects</a></div>
+  </section>
+  </main>
+  <footer>Jason Hoffmann · <a href="mailto:jasonhoffmann2021@gmail.com">jasonhoffmann2021@gmail.com</a> · <a href="https://www.linkedin.com/in/jason-hoffmann-90088b235/">LinkedIn</a> · <a href="https://github.com/Jhoffey">GitHub</a></footer>
+</div>
+</body>
+</html>
