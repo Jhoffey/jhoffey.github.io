@@ -153,3 +153,5 @@ html { scroll-padding-top: 84px; }
 .tour p { margin: 0; max-width: 70ch; }
 .tour img, .video { width: 100%; height: auto; display: block; border: 1px solid var(--line); background: #fff; margin-top: 6px; }
 .steps, .learn { margin: 0; padding-left: 22px; display: grid; gap: 12px; max-width: 74ch; }
+.video-tour { margin: 0 0 28px; }
+.video-tour figcaption { margin-top: 8px; font-size: .92rem; color: var(--muted); }
